@@ -1,0 +1,31 @@
+name: Resume Builder CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.11"
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Verify Code Syntax and Imports
+      run: |
+        # This command attempts to import your main.py file.
+        # If there is a syntax error or a missing library, the pipeline will fail and alert you!
+        python -c "import main"
